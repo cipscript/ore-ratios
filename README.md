@@ -3,6 +3,8 @@
 Hover ores in your inventory or bank to see smelting recipes, coal-per-bar
 ratios, and optimal trip splits, no more alt-tabbing to the wiki. With compatibilities for Blast Furnace, coal bag and smithing cape.
 
+![Hovering mithril ore in the bank](screenshot.png)
+
 ## What it shows
 
 **Hovering an ore** (e.g. iron):
