@@ -33,6 +33,13 @@ Shows all recipes and coal needed to smelt all ores in bank into bars.
 Bank lines use your real banked quantities and show how many bars you can smelt, 
 how many inventory trips that takes, and what's left over. 
 
+## Bank overlay
+
+Enable **Bank overlay** in the config to get a sidebar panel where you pick a
+recipe and per-trip Blast Furnace / coal bag overrides. While enabled, the
+recipe's ores and coal in your bank are marked with the number you still need
+to withdraw for one trip, counting down live as you withdraw.
+
 ## Recipes covered
 
 Bronze, blurite, iron, silver, lead, steel, gold, lovakite, mithril,
@@ -47,3 +54,4 @@ cupronickel, adamantite, and runite. Includes the Sailing-era lead and nickel or
 | Blast Furnace mode | Halves coal per bar (rounded up) everywhere |
 | Coal bag | Trip math assumes a full coal bag in 1 slot: None / 27 coal / 36 with Smithing cape |
 | Show bank totals | The banked-quantity math on both hovers |
+| Bank overlay | The withdraw-counter sidebar and bank sprite markers |

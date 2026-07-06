@@ -90,4 +90,16 @@ public interface OreRatiosConfig extends Config
 	{
 		return true;
 	}
+
+	@ConfigItem(
+		keyName = "bankOverlay",
+		name = "Bank overlay",
+		description = "Show the bank overlay options sidebar. While enabled, bank sprites of the selected "
+			+ "recipe's ores are marked with how many you still need to withdraw for one trip.",
+		position = 7
+	)
+	default boolean bankOverlay()
+	{
+		return false;
+	}
 }

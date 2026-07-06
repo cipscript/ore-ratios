@@ -1,6 +1,7 @@
 package com.memesforsale.oreratios;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -121,6 +122,11 @@ public enum OreData
 	public int getBaseCoalPerBar()
 	{
 		return baseCoalPerBar;
+	}
+
+	public List<OreInput> getInputs()
+	{
+		return Collections.unmodifiableList(Arrays.asList(inputs));
 	}
 
 	/** Coal per bar; Blast Furnace halves coal usage, rounded up. */
@@ -333,6 +339,21 @@ public enum OreData
 			this.shortName = shortName;
 			this.itemId = itemId;
 			this.count = count;
+		}
+
+		public String getShortName()
+		{
+			return shortName;
+		}
+
+		public int getItemId()
+		{
+			return itemId;
+		}
+
+		public int getCount()
+		{
+			return count;
 		}
 	}
 }
