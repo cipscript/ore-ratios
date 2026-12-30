@@ -3,8 +3,8 @@ package com.memesforsale.oreratios;
 import javax.inject.Singleton;
 
 /**
- * The bank overlay's selected recipe and option overrides, configured from
- * the side panel. Overrides the plugin config for the bank overlay only.
+ * The bank overlay's selected recipe and border toggle, configured from the
+ * side panel. Blast Furnace and coal bag live in the plugin config.
  * Written on the Swing thread, read on the client thread by the overlay,
  * hence volatile fields.
  */
@@ -12,8 +12,6 @@ import javax.inject.Singleton;
 public class BankOverlaySettings
 {
 	private volatile OreData recipe = OreData.STEEL;
-	private volatile boolean blastFurnace;
-	private volatile OreRatiosConfig.CoalBagMode coalBagMode = OreRatiosConfig.CoalBagMode.NONE;
 	private volatile boolean borders = true;
 
 	public OreData getRecipe()
@@ -26,26 +24,6 @@ public class BankOverlaySettings
 		this.recipe = recipe;
 	}
 
-	public boolean isBlastFurnace()
-	{
-		return blastFurnace;
-	}
-
-	public void setBlastFurnace(boolean blastFurnace)
-	{
-		this.blastFurnace = blastFurnace;
-	}
-
-	public OreRatiosConfig.CoalBagMode getCoalBagMode()
-	{
-		return coalBagMode;
-	}
-
-	public void setCoalBagMode(OreRatiosConfig.CoalBagMode coalBagMode)
-	{
-		this.coalBagMode = coalBagMode;
-	}
-
 	public boolean isBorders()
 	{
 		return borders;
@@ -54,10 +32,5 @@ public class BankOverlaySettings
 	public void setBorders(boolean borders)
 	{
 		this.borders = borders;
-	}
-
-	public int bagCoal()
-	{
-		return coalBagMode.getCapacity();
 	}
 }

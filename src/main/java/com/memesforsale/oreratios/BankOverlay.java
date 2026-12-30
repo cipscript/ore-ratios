@@ -49,8 +49,8 @@ public class BankOverlay extends WidgetItemOverlay
 
 		final int canonical = itemManager.canonicalize(itemId);
 		final OreData recipe = settings.getRecipe();
-		final boolean bf = settings.isBlastFurnace();
-		final int bagCoal = settings.bagCoal();
+		final boolean bf = config.blastFurnaceMode();
+		final int bagCoal = config.coalBagMode().getCapacity();
 		final int bars = recipe.barsPerTrip(bf, bagCoal);
 
 		int needed = -1;

@@ -19,6 +19,7 @@ import net.runelite.client.game.ItemManager;
 import net.runelite.client.ui.overlay.Overlay;
 import net.runelite.client.ui.overlay.OverlayLayer;
 import net.runelite.client.ui.overlay.OverlayPosition;
+import net.runelite.client.ui.overlay.components.TooltipComponent;
 import net.runelite.client.ui.overlay.tooltip.Tooltip;
 import net.runelite.client.ui.overlay.tooltip.TooltipManager;
 import net.runelite.client.util.ColorUtil;
@@ -32,7 +33,9 @@ public class OreRatiosOverlay extends Overlay
 {
 	private static final Color HEADER = new Color(255, 152, 31);   // recipe name
 	private static final Color TEXT = Color.WHITE;                 // ratios
-	private static final Color MUTED = new Color(170, 170, 170);   // trip line / notes
+	private static final Color MUTED = new Color(200, 200, 200);   // trip line / notes
+	// Near-opaque so chat/bank text behind the tooltip doesn't bleed through.
+	private static final Color BACKGROUND = new Color(20, 20, 20, 240);
 
 	private final Client client;
 	private final OreRatiosConfig config;
@@ -117,7 +120,10 @@ public class OreRatiosOverlay extends Overlay
 
 		if (text != null)
 		{
-			tooltipManager.add(new Tooltip(text));
+			final TooltipComponent component = new TooltipComponent();
+			component.setText(text);
+			component.setBackgroundColor(BACKGROUND);
+			tooltipManager.add(new Tooltip(component));
 		}
 	}
 

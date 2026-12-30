@@ -2,6 +2,7 @@ package com.memesforsale.oreratios;
 
 import com.google.inject.Provides;
 import javax.inject.Inject;
+import javax.swing.SwingUtilities;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.events.ConfigChanged;
@@ -29,18 +30,23 @@ public class OreRatiosPlugin extends Plugin
 	private BankOverlay bankOverlay;
 
 	@Inject
+	private GauntletsOverlay gauntletsOverlay;
+
+	@Inject
 	private OreRatiosConfig config;
 
 	@Inject
 	private ClientToolbar clientToolbar;
 
 	private NavigationButton navButton;
+	private OreRatiosPanel panel;
 
 	@Override
 	protected void startUp()
 	{
 		overlayManager.add(overlay);
 		overlayManager.add(bankOverlay);
+		overlayManager.add(gauntletsOverlay);
 		updateNavButton();
 	}
 
@@ -49,10 +55,12 @@ public class OreRatiosPlugin extends Plugin
 	{
 		overlayManager.remove(overlay);
 		overlayManager.remove(bankOverlay);
+		overlayManager.remove(gauntletsOverlay);
 		if (navButton != null)
 		{
 			clientToolbar.removeNavigation(navButton);
 			navButton = null;
+			panel = null;
 		}
 	}
 
@@ -62,6 +70,11 @@ public class OreRatiosPlugin extends Plugin
 		if ("oreratios".equals(event.getGroup()))
 		{
 			updateNavButton();
+			final OreRatiosPanel p = panel;
+			if (p != null)
+			{
+				SwingUtilities.invokeLater(p::syncFromConfig);
+			}
 		}
 	}
 
@@ -69,11 +82,12 @@ public class OreRatiosPlugin extends Plugin
 	{
 		if (config.bankOverlay() && navButton == null)
 		{
+			panel = injector.getInstance(OreRatiosPanel.class);
 			navButton = NavigationButton.builder()
 				.tooltip("Ore Ratios")
 				.icon(ImageUtil.loadImageResource(getClass(), "panel_icon.png"))
 				.priority(7)
-				.panel(injector.getInstance(OreRatiosPanel.class))
+				.panel(panel)
 				.build();
 			clientToolbar.addNavigation(navButton);
 		}
@@ -81,6 +95,7 @@ public class OreRatiosPlugin extends Plugin
 		{
 			clientToolbar.removeNavigation(navButton);
 			navButton = null;
+			panel = null;
 		}
 	}
 

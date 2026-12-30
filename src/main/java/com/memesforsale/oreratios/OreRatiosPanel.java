@@ -12,16 +12,20 @@ import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JList;
+import net.runelite.client.config.ConfigManager;
 import net.runelite.client.ui.ColorScheme;
 import net.runelite.client.ui.PluginPanel;
 
 /**
- * Bank overlay options. Settings here override the plugin config for the
- * bank withdraw overlay only; hover tooltips keep following the plugin config.
+ * Bank overlay options. Blast Furnace and coal bag read and write the plugin
+ * config, so the panel, bank overlay and hover tooltips always agree.
  */
 public class OreRatiosPanel extends PluginPanel
 {
 	private final BankOverlaySettings settings;
+	private final OreRatiosConfig config;
+	private final ConfigManager configManager;
+	private boolean syncing;
 
 	private final JComboBox<OreData> recipeBox = new JComboBox<>(OreData.values());
 	private final JCheckBox blastFurnaceBox = new JCheckBox("Blast Furnace");
@@ -31,14 +35,16 @@ public class OreRatiosPanel extends PluginPanel
 	private final JLabel summary = new JLabel();
 
 	@Inject
-	OreRatiosPanel(BankOverlaySettings settings, OreRatiosConfig config)
+	OreRatiosPanel(BankOverlaySettings settings, OreRatiosConfig config, ConfigManager configManager)
 	{
 		this.settings = settings;
+		this.config = config;
+		this.configManager = configManager;
 
 		setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 		setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-		// Seed the coal bag from the global config; Blast Furnace always starts off.
+		blastFurnaceBox.setSelected(config.blastFurnaceMode());
 		coalBagBox.setSelectedItem(config.coalBagMode());
 		recipeBox.setSelectedItem(settings.getRecipe());
 		bordersBox.setSelected(settings.isBorders());
@@ -84,6 +90,16 @@ public class OreRatiosPanel extends PluginPanel
 		add(Box.createVerticalStrut(8));
 	}
 
+	/** Pull Blast Furnace / coal bag back from config after it changes elsewhere. Swing thread. */
+	void syncFromConfig()
+	{
+		syncing = true;
+		blastFurnaceBox.setSelected(config.blastFurnaceMode());
+		coalBagBox.setSelectedItem(config.coalBagMode());
+		update();
+		syncing = false;
+	}
+
 	private void update()
 	{
 		final OreData recipe = (OreData) recipeBox.getSelectedItem();
@@ -91,9 +107,12 @@ public class OreRatiosPanel extends PluginPanel
 		final OreRatiosConfig.CoalBagMode bag =
 			(OreRatiosConfig.CoalBagMode) coalBagBox.getSelectedItem();
 
+		if (!syncing)
+		{
+			configManager.setConfiguration("oreratios", "blastFurnaceMode", bf);
+			configManager.setConfiguration("oreratios", "coalBagMode", bag);
+		}
 		settings.setRecipe(recipe);
-		settings.setBlastFurnace(bf);
-		settings.setCoalBagMode(bag);
 		settings.setBorders(bordersBox.isSelected());
 
 		summary.setText("<html>Trip: " + recipe.tripString(bf, bag.getCapacity()) + "</html>");
