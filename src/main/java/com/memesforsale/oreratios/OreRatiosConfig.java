@@ -8,6 +8,17 @@ import net.runelite.client.config.ConfigItem;
 public interface OreRatiosConfig extends Config
 {
 	@ConfigItem(
+		keyName = "showInInventory",
+		name = "Show in inventory",
+		description = "Show tooltips when hovering items in the inventory, including the inventory-side panel while banking.",
+		position = 0
+	)
+	default boolean showInInventory()
+	{
+		return true;
+	}
+
+	@ConfigItem(
 		keyName = "showInBank",
 		name = "Show in bank",
 		description = "Show tooltips when hovering items inside the bank item container. "

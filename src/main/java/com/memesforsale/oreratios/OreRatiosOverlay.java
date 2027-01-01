@@ -79,7 +79,7 @@ public class OreRatiosOverlay extends Overlay
 			case WIDGET_TARGET:
 			case CC_OP:
 			case CC_OP_LOW_PRIORITY:
-				if (groupId == InterfaceID.INVENTORY || groupId == InterfaceID.BANKSIDE)
+				if ((groupId == InterfaceID.INVENTORY || groupId == InterfaceID.BANKSIDE) && config.showInInventory())
 				{
 					addTooltip(menuEntry);
 				}
